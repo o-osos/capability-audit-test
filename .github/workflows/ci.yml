@@ -1,0 +1,16 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Say hello from a real runner
+        run: |
+          echo "runner: $(uname -a)"
+          echo "python: $(python3 --version)"
+          echo "node: $(node --version)"
+          ls -la
